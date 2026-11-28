@@ -9,4 +9,4 @@
 @media(max-width:950px) and (min-width:761px){.incident-sidebar{height:724px}}
 @media(max-width:760px){.incident-sidebar{height:auto}.incident-pane{overflow:visible}.assistant-pane{height:790px;flex:none}.chat-incident-action{padding:13px}.chat-messages{min-height:0}.chat-suggestions{gap:8px}}
 .message-byline>span,.chat-context-label,.message-source,.chat-footnote,.chat-compose-footer>span,.chat-incident-action small,.assistant-disclosure,.command-tab:not(.active){color:#536a57}.chat-form textarea::placeholder{color:#536a57}
-@media(prefers-reduced-motion:reduce){.chat-message{animation:none}}
+@media(prefers-reduced-motion:reduce){body:not(.motion-full) .chat-message{animation:none}}

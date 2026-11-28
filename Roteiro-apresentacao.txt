@@ -1,0 +1,22 @@
+NEXO — MINI-ROTEIRO DE APRESENTAÇÃO
+Duração sugerida: 1 minuto e 30 segundos
+
+0:00–0:15 | A cidade e a ruptura — mostrar a home
+“Uma cidade funciona porque milhares de conexões continuam funcionando. Mas imagine uma tempestade: a energia cai em uma rua, a água para em outra e a equipe de comando precisa decidir por onde começar.”
+
+0:15–0:25 | A ideia — clicar em Explorar a solução
+“O Nexo transforma essa situação em uma visão clara da operação. Quando as nuvens se abrem, enxergamos o bairro, suas redes e os pontos que precisam de atenção.”
+
+0:25–0:50 | A demonstração — selecionar uma falha elétrica e enviar equipe
+“Aqui, o cabo foi interrompido na Rua das Acácias. O sistema mostra a rua, os imóveis afetados e a equipe disponível. Confirmamos o despacho, acompanhamos o deslocamento e vemos a conexão voltar ao final do reparo.”
+Durante os cerca de 16 segundos do atendimento, apontar o veículo e continuar a fala:
+“Os carros e pedestres mantêm a cidade em movimento: o problema na infraestrutura afeta um lugar onde pessoas vivem.”
+
+0:50–1:10 | A outra rede e o apoio — alternar para Água e clicar no robô
+“Na água, o mesmo raciocínio aparece com pressão, tubulações e vazamentos. O Nexo IA organiza um resumo e sugere prioridades usando os dados do cenário. A decisão e o envio da equipe continuam com o operador.”
+
+1:10–1:30 | O impacto e o próximo passo — encerrar com o mapa
+“Este é um protótipo local: os sensores, o chat e os atendimentos são simulados. O próximo passo seria conectar dados reais das concessionárias. A proposta é dar à equipe uma visão compartilhada para localizar a falha e coordenar a resposta. Porque reconectar uma rede é ajudar a cidade a continuar.”
+
+ANTES DE APRESENTAR
+Reiniciar a demo; deixar a rede Energia selecionada; retornar à home. Testar a transição, o volume de movimento e o botão de envio. Se o tempo estiver curto, começar o despacho durante a fala e apresentar o robô enquanto o reparo termina.

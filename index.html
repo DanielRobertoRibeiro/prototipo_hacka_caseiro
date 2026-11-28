@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081c24">
+  <meta name="description" content="Nexo — protótipo local de monitoramento de redes de água e energia em uma cidade fictícia.">
+  <title>Nexo — Centro de operações</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230e7565'/%3E%3Cpath d='M18 46V18L46 46V18' stroke='white' stroke-width='7' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="refinement.css">
+  <link rel="stylesheet" href="deep-sea.css">
+</head>
+<body data-page="home">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Nexo, início"><span class="brand-symbol"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 24V8l18 16V8"/><circle cx="7" cy="8" r="2.5"/><circle cx="25" cy="24" r="2.5"/></svg></span>nexo<span class="brand-separator"></span><span class="brand-description">Infraestrutura conectada</span></a>
+    <nav aria-label="Navegação principal"><a class="nav-button home-nav" href="#inicio">Início</a><button class="nav-button active" data-view="operation">A solução</button><button class="nav-button" data-view="teams">Equipes <span>4</span></button><button class="nav-button" data-view="history">Atividade</button></nav>
+    <div class="topbar-end"><span class="demo-badge"><span></span>Simulação local</span><button class="copilot-launch" id="copilot-launch"><span data-icon="copilot"></span>Copiloto IA<span class="shortcut">N</span></button><span class="avatar" title="Operador local">OP</span></div>
+  </header>
+  <section class="home-page" id="home-page" aria-labelledby="home-title">
+    <div class="home-hero">
+      <div class="home-copy"><h1 id="home-title">A cidade pulsa.<br><em>Cuide de cada <br>conexão.</em></h1><p>Água, energia e pessoas. Um centro de comando para enxergar interrupções e coordenar a próxima resposta.</p><a class="home-cta" href="#operacao">Explorar a solução <span data-icon="arrow"></span></a><div class="home-caption"><span></span>Santa Aurora · um cenário inteiramente simulado</div></div>
+      <div class="home-world"><div class="home-world-header"><span><i></i>Santa Aurora</span><span>Infraestrutura viva</span></div><div id="home-map-preview" class="home-map-preview" aria-hidden="true"></div><div class="home-map-label"><span data-icon="activity"></span><div><strong>Cada conexão faz parte de uma vida.</strong><span>Uma cidade em movimento. Uma operação conectada.</span></div></div><div class="home-service-tag power"><span data-icon="bolt"></span>Energia</div><div class="home-service-tag water"><span data-icon="drop"></span>Água</div></div>
+    </div>
+    <div class="home-bottom"><div class="home-promise"><span>Observar</span><p>A rede inteira, em um só lugar.</p></div><div class="home-promise"><span>Entender</span><p>A falha, a rua e o impacto.</p></div><div class="home-promise"><span>Reconectar</span><p>A equipe certa para cada atendimento.</p></div><button id="home-motion-toggle" class="home-motion-toggle"><span data-icon="pause"></span>Pausar movimento</button></div>
+    <div class="home-signoff"><span>Código de Sobrevivência</span><span>Protótipo local · Deep Sea Oasis</span></div>
+  </section>
+  <main id="operations-page" hidden>
+    <section class="page-heading" aria-labelledby="page-title">
+      <div><h1 id="page-title">Centro de operações<span class="live-dot" title="Simulação local ativa"></span></h1><p>Uma visão de cada conexão. Uma resposta para cada interrupção.</p></div>
+      <div class="heading-actions"><span class="local-time" id="clock"></span><button class="button secondary" id="reset-button"><span data-icon="reset"></span>Reiniciar demo</button></div>
+    </section>
+    <section class="workspace" aria-label="Monitoramento da infraestrutura">
+      <div class="map-column">
+        <div class="map-toolbar">
+          <div class="location"><span data-icon="pin"></span><div><strong>Santa Aurora</strong><span>Distrito central · cidade fictícia</span></div></div>
+          <div class="network-tabs" role="tablist" aria-label="Rede de infraestrutura"><button id="tab-energy" role="tab" aria-selected="true" aria-controls="map-panel" class="network-tab active" data-mode="energy"><span data-icon="bolt"></span>Energia<span class="tab-count" id="energy-count">2</span></button><button id="tab-water" role="tab" aria-selected="false" aria-controls="map-panel" class="network-tab" data-mode="water"><span data-icon="drop"></span>Água<span class="tab-count" id="water-count">2</span></button></div>
+        </div>
+        <div class="map-surface" id="map-panel" role="tabpanel" aria-labelledby="tab-energy">
+          <div class="map-status"><span class="status-orbit"></span><span id="map-status-label">Rede elétrica</span><span class="map-status-divider"></span><strong id="availability">94,8%</strong><span>operacional</span></div>
+          <div class="map-stage" id="map-stage" tabindex="0" aria-label="Mapa de Santa Aurora. Arraste para explorar ou use as setas do teclado."><svg id="city-map" viewBox="0 0 1200 820" aria-label="Mapa interativo do distrito central de Santa Aurora"><defs>
+            <pattern id="map-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#d6dfe1"/></pattern>
+            <pattern id="affected-pattern" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#dc6657" stroke-opacity=".13" stroke-width="2"/></pattern>
+            <filter id="building-shadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="1" flood-color="#8f9b9f" flood-opacity=".14"/></filter>
+            <filter id="pin-shadow" x="-100%" y="-100%" width="300%" height="300%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#b94c3a" flood-opacity=".18"/></filter>
+          </defs><g id="map-camera"><g id="city-base"></g><g id="traffic-layer"></g><g id="network-layer"></g><g id="incident-layer"></g><g id="crew-layer"></g></g></svg></div>
+          <div class="map-hint"><span data-icon="pointer"></span><span>Arraste para explorar · selecione uma ocorrência</span></div>
+          <div class="map-controls"><button id="zoom-in" aria-label="Ampliar mapa"><span data-icon="plus"></span></button><button id="zoom-out" aria-label="Reduzir mapa"><span data-icon="minus"></span></button><span></span><button id="zoom-reset" aria-label="Enquadrar bairro"><span data-icon="focus"></span></button></div>
+          <div class="map-caption"><span class="north-arrow">↑<b>N</b></span><span class="scale-line"></span><span id="map-scale">100 m</span></div>
+          <div class="map-legend"><span><i class="legend-line flowing"></i>Em operação</span><span><i class="legend-line broken"></i>Interrompida</span><span><i class="legend-crew"></i>Equipe em campo</span></div>
+          <div class="network-source" id="source-label"><span data-icon="bolt"></span>Subestação Aurora <span>·</span> 13,8 kV</div>
+        </div>
+        <div class="network-summary"><div><span class="summary-badge homes"><span class="summary-icon" data-icon="home"></span></span><p><strong id="served-homes">1.248</strong><span>unidades atendidas</span></p></div><div><span class="summary-badge affected"><span class="summary-icon" data-icon="home-alert"></span></span><p><strong id="affected-homes">68</strong><span>unidades afetadas</span></p></div><div><span class="summary-badge teams"><span class="summary-icon" data-icon="people"></span></span><p><strong id="field-teams">0 de 2</strong><span>equipes em campo</span></p></div><span class="telemetry-note"><span></span>Telemetria simulada</span></div>
+      </div>
+      <aside class="incident-sidebar" aria-label="Centro de comando">
+        <div class="command-tabs" role="tablist" aria-label="Painel de comando"><button class="command-tab active" role="tab" id="command-incidents" aria-selected="true" aria-controls="incident-pane" data-command="incidents"><span data-icon="activity"></span>Ocorrências</button><button class="command-tab" role="tab" id="command-assistant" aria-selected="false" aria-controls="assistant-pane" tabindex="-1" data-command="assistant"><span data-icon="copilot"></span>Nexo IA<span class="assistant-dot"></span></button></div>
+        <div id="incident-pane" class="incident-pane" role="tabpanel" aria-labelledby="command-incidents">
+        <div class="incident-header"><h2>Ocorrências<span id="incident-total">2</span></h2><button class="icon-button" id="simulate-button" aria-label="Simular nova ocorrência" title="Simular nova ocorrência"><span data-icon="plus"></span></button></div>
+        <div class="incident-filter"><span class="live-dot coral"></span><span id="incident-subtitle">2 interrupções precisam de atenção</span></div>
+        <div id="incident-list" class="incident-list"></div>
+        <div id="incident-detail" class="incident-detail" aria-live="polite"></div>
+        <button class="inspector-copilot" id="inspect-with-ai"><span class="copilot-mark" data-icon="copilot"></span><span>Uma segunda leitura da operação.<strong>Consultar Nexo IA <span aria-hidden="true">↗</span></strong></span></button>
+        <div id="dispatch-dock" class="dispatch-dock"></div>
+        </div>
+        <section id="assistant-pane" class="assistant-pane" role="tabpanel" aria-labelledby="command-assistant" hidden>
+          <div class="assistant-heading"><div class="assistant-identity"><span class="copilot-emblem"><span data-icon="copilot"></span></span><div><h2>Nexo IA</h2><p>Seu copiloto de operação</p></div></div><button class="icon-button" id="chat-reset" aria-label="Reiniciar conversa" title="Reiniciar conversa"><span data-icon="reset"></span></button></div>
+          <div class="assistant-disclosure"><span></span>IA demonstrativa · respostas simuladas</div>
+          <div class="chat-context"><span class="chat-context-label">Contexto da conversa</span><span id="chat-context-value"></span></div>
+          <div id="chat-messages" class="chat-messages" role="log" aria-label="Conversa com Nexo IA" aria-live="polite" aria-relevant="additions"></div>
+          <div class="chat-suggestions" aria-label="Perguntas sugeridas"><button data-prompt="O que devo priorizar?">O que priorizar?</button><button data-prompt="Resuma as duas redes">Resumo das redes</button><button data-prompt="Quais equipes estão disponíveis?">Equipes disponíveis</button></div>
+          <form id="chat-form" class="chat-form"><label class="sr-only" for="chat-input">Pergunte ao Nexo IA</label><textarea id="chat-input" rows="2" maxlength="1000" placeholder="Pergunte sobre a operação…"></textarea><div class="chat-compose-footer"><span>Enter para enviar</span><button id="chat-send" type="submit" aria-label="Enviar mensagem" disabled><span data-icon="arrow-up"></span></button></div></form>
+          <p class="chat-footnote">As decisões e os despachos continuam com você.</p>
+        </section>
+        <div class="sidebar-footnote"><span data-icon="shield"></span>Dados fictícios. Nenhum chamado real é enviado.</div>
+      </aside>
+    </section>
+    <section class="activity-section" id="activity-section" aria-label="Atividade recente"><div class="activity-heading"><h2>O pulso da cidade</h2><span>Atividade desta sessão</span></div><div id="activity-feed" class="activity-feed" aria-live="polite"></div></section>
+    <footer><span><span class="footer-mark">n</span>Conexões que mantêm a cidade viva.</span><span>Código de Sobrevivência <i></i> Protótipo local</span><button id="motion-toggle" aria-pressed="false"><span data-icon="pause"></span>Pausar animações</button></footer>
+  </main>
+  <div class="robot-dock" id="robot-dock"><div class="robot-greeting">Seu copiloto</div><button id="robot-launch" class="robot-launch" aria-label="Conversar com Nexo IA" aria-controls="assistant-pane" aria-expanded="false"><svg class="nexo-robot" viewBox="0 0 112 136" aria-hidden="true"><ellipse class="robot-shadow" cx="56" cy="128" rx="26" ry="4"/><g class="robot-float"><g class="robot-antenna"><path d="M56 24V13"/><circle cx="56" cy="10" r="4"/></g><g class="robot-left-arm"><rect x="15" y="80" width="11" height="28" rx="5.5"/><circle cx="21" cy="107" r="5"/></g><g class="robot-right-arm"><rect x="86" y="77" width="11" height="28" rx="5.5"/><circle cx="92" cy="105" r="5"/></g><rect class="robot-body" x="31" y="75" width="50" height="39" rx="15"/><path class="robot-seam" d="M41 108h30"/><rect class="robot-foot" x="35" y="109" width="16" height="10" rx="5"/><rect class="robot-foot" x="61" y="109" width="16" height="10" rx="5"/><rect class="robot-ear" x="17" y="41" width="9" height="20" rx="4"/><rect class="robot-ear" x="86" y="41" width="9" height="20" rx="4"/><rect class="robot-head" x="23" y="24" width="66" height="55" rx="20"/><rect class="robot-face" x="31" y="35" width="50" height="32" rx="12"/><g class="robot-eyes"><rect x="41" y="44" width="7" height="10" rx="3.5"/><rect x="64" y="44" width="7" height="10" rx="3.5"/></g><path class="robot-smile" d="M51 57q5 4 10 0"/><circle class="robot-cheek" cx="34" cy="65" r="2"/><circle class="robot-cheek" cx="78" cy="65" r="2"/><g class="robot-energy"><path d="m59 83-9 11h6l-2 10 10-13h-7l2-8Z"/></g><g class="robot-water"><path d="M56 83c-3 5-8 9-8 13a8 8 0 0 0 16 0c0-4-5-8-8-13Z"/></g></g></svg><span class="robot-name">Nexo IA<span></span></span><span class="robot-action-label">Conversar <span aria-hidden="true">↗</span></span></button></div>
+  <div class="cloud-transition" id="cloud-transition" role="status" aria-label="Entrando no centro de operações" hidden><div class="cloud-veil"></div><svg class="cloud-curtain cloud-left" viewBox="0 0 800 1000" preserveAspectRatio="none" aria-hidden="true"><path fill="#eaf9fa" d="M0 0H590Q750 20 650 150Q800 190 675 310Q820 380 700 490Q840 590 680 680Q810 790 650 850Q730 960 590 1000H0Z"/><g fill="#fff"><ellipse cx="490" cy="80" rx="200" ry="120"/><ellipse cx="590" cy="270" rx="170" ry="125"/><ellipse cx="500" cy="470" rx="235" ry="155"/><ellipse cx="590" cy="690" rx="190" ry="135"/><ellipse cx="480" cy="920" rx="235" ry="160"/></g></svg><svg class="cloud-curtain cloud-right" viewBox="0 0 800 1000" preserveAspectRatio="none" aria-hidden="true"><path fill="#eaf9fa" d="M0 0H590Q750 20 650 150Q800 190 675 310Q820 380 700 490Q840 590 680 680Q810 790 650 850Q730 960 590 1000H0Z"/><g fill="#fff"><ellipse cx="490" cy="80" rx="200" ry="120"/><ellipse cx="590" cy="270" rx="170" ry="125"/><ellipse cx="500" cy="470" rx="235" ry="155"/><ellipse cx="590" cy="690" rx="190" ry="135"/><ellipse cx="480" cy="920" rx="235" ry="160"/></g></svg><div class="cloud-title"><span class="cloud-brand">nexo</span><span>Uma nova visão da cidade.</span></div></div>
+  <dialog id="teams-dialog" aria-labelledby="teams-title"><div class="dialog-heading"><div><h2 id="teams-title">Quem reconecta a cidade.</h2><p>Quatro equipes. Cada uma com seu jeito de cuidar de Santa Aurora.</p></div><button class="icon-button" id="close-teams" aria-label="Fechar equipes"><span data-icon="close"></span></button></div><div id="teams-list"></div><p class="dialog-note">Personagens e atendimentos fictícios · as equipes mantêm sua identificação operacional.</p></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script src="assistant.js"></script>
+  <script src="experience.js"></script>
+</body>
+</html>

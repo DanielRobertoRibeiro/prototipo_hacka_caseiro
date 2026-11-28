@@ -1,0 +1,33 @@
+function showOperations(){const changed=document.body.dataset.page!=='operations';document.body.dataset.page='operations';$('home-page').hidden=true;$('operations-page').hidden=false;document.querySelector('.brand').setAttribute('href','#inicio');if(changed){overview();if(innerWidth<=760)focusIncident();window.scrollTo(0,0)}document.querySelector('.home-nav').removeAttribute('aria-current');document.querySelector('[data-view="operation"]').classList.add('active')}
+function showHome(){document.body.dataset.page='home';$('home-page').hidden=false;$('operations-page').hidden=true;document.querySelector('.home-nav').setAttribute('aria-current','page');document.querySelector('[data-view="operation"]').classList.remove('active');window.scrollTo(0,0)}
+let entering=false,cloudTimer;
+function finishEntry(){clearTimeout(cloudTimer);$('cloud-transition').hidden=true;$('cloud-transition').classList.remove('opening');entering=false;document.body.classList.remove('is-transitioning')}
+function enterOperations(){if(entering)return;if(document.body.dataset.page==='operations'){showOperations();return}if(motionQuery.matches){showOperations();location.hash='operacao';return}entering=true;const curtain=$('cloud-transition');curtain.hidden=false;curtain.classList.remove('opening');document.body.classList.add('is-transitioning');showOperations();location.hash='operacao';requestAnimationFrame(()=>requestAnimationFrame(()=>curtain.classList.add('opening')));cloudTimer=setTimeout(finishEntry,1450)}
+function route(initial=false){if(location.hash==='#operacao'){if(initial||document.body.dataset.page==='operations')showOperations();else enterOperations()}else{finishEntry();showHome()}}
+window.addEventListener('hashchange',()=>route());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&entering)finishEntry()});
+document.querySelector('[data-view="operation"]').onclick=enterOperations;
+$('robot-launch').onclick=()=>openCommand(commandView==='assistant'?'incidents':'assistant');
+$('home-motion-toggle').onclick=()=>$('motion-toggle').click();
+
+const trafficRoutes=[
+ 'M248 192H972Q988 192 988 208V692Q988 708 972 708H248Q232 708 232 692V208Q232 192 248 192Z',
+ 'M996 168H224Q208 168 208 184V716Q208 732 224 732H996Q1012 732 1012 716V184Q1012 168 996 168Z',
+ 'M508 372H712Q728 372 728 388V512Q728 528 712 528H508Q492 528 492 512V388Q492 372 508 372Z',
+ 'M252 209H449V332H252Z',
+ 'M770 391H972V511H770Z',
+ 'M510 567H710V695H510Z',
+ 'M32 391H189V510H32Z'
+];
+const actors=[];
+function installTraffic(){let markup=trafficRoutes.map((d,n)=>`<path class="traffic-path" id="traffic-path-${n}" d="${d}"/>`).join('');const cars=[ [0,0,36],[0,.42,36],[0,.77,36],[1,.18,34],[1,.62,34],[2,.12,27],[2,.63,27] ];cars.forEach(([route,offset,speed],n)=>{markup+=`<g data-actor="${n}" class="traffic-car"><rect class="car-shell" x="-11" y="-5" width="22" height="10" rx="3.5" fill="${['#a7c8bf','#c8b57d','#5798ab','#9daeb8'][n%4]}"/><rect class="car-window" x="-4" y="-4" width="7" height="8" rx="1"/><path d="M7-3v6M-8-3v6" stroke="#426b76" stroke-width="1"/><rect class="car-light" x="9" y="-4" width="2" height="2"/><rect class="car-light" x="9" y="2" width="2" height="2"/></g>`;actors.push({route,offset,speed,car:true})});for(let n=0;n<8;n++){markup+=`<g data-actor="${n+cars.length}" class="pedestrian"><circle class="pedestrian-head" cx="0" cy="-6" r="2.7"/><path d="M0-3v6"/><g class="pedestrian-limbs" style="animation-delay:-${n*.13}s"><path d="m-4 0 4-2 4 2M0 3l-3 5M0 3l3 5"/></g></g>`;actors.push({route:3+n%4,offset:(n*.24)%1,speed:10+n%3,car:false})}$('traffic-layer').innerHTML=markup;actors.forEach((a,n)=>{a.el=document.querySelector(`#traffic-layer [data-actor="${n}"]`);a.path=$(`traffic-path-${a.route}`);a.length=a.path.getTotalLength()});document.querySelectorAll('#city-base .map-car').forEach(el=>el.remove())}
+installTraffic();
+function addBreakEffects(){document.querySelectorAll('#network-layer .power-burst,#network-layer .water-ripple,#network-layer .leak-spray').forEach(el=>el.remove());for(const i of activeIncidents()){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('transform',`translate(${i.x} ${i.y})`);if(mode==='energy')g.innerHTML='<path class="power-burst" d="M-8-12-14-22M8-12l7-10M-16 0h-10M16 0h10M-8 12l-6 9M8 12l6 9"/>';else g.innerHTML='<ellipse class="water-ripple" rx="22" ry="13"/><ellipse class="water-ripple" rx="22" ry="13" style="animation-delay:-1.5s"/><path class="leak-spray" d="M-6-2q-15-18-19-10M3-5q4-24 13-22M8-2q17-12 24-3"/>';$('network-layer').append(g)}}
+new MutationObserver(addBreakEffects).observe($('incident-layer'),{childList:true});addBreakEffects();
+function buildHomeMap(){const clone=$('city-map').cloneNode(true);clone.id='home-city-map';clone.removeAttribute('aria-label');clone.querySelectorAll('[id]').forEach(el=>el.id='home-'+el.id);clone.innerHTML=clone.innerHTML.replace(/url\(#([^)]+)\)/g,'url(#home-$1)');clone.querySelectorAll('[data-incident]').forEach(el=>{el.removeAttribute('data-incident');el.removeAttribute('tabindex');el.removeAttribute('role');el.removeAttribute('aria-label')});const cameraNode=clone.querySelector('#home-map-camera');cameraNode.removeAttribute('style');$('home-map-preview').append(clone);actors.forEach((a,n)=>a.preview=clone.querySelector(`[data-actor="${n}"]`))}
+buildHomeMap();
+let cityElapsed=0,lastTrafficTime=0,trafficFrame=0;
+function placeActors(){for(let n=0;n<actors.length;n++){const a=actors[n],distance=(a.offset*a.length+cityElapsed*a.speed)%a.length,p=a.path.getPointAtLength(distance);let transform=`translate(${p.x} ${p.y})`;if(a.car){const next=a.path.getPointAtLength((distance+.8)%a.length);transform+=` rotate(${Math.atan2(next.y-p.y,next.x-p.x)*180/Math.PI})`}a.el.setAttribute('transform',transform);a.preview?.setAttribute('transform',transform)}}
+function animateCity(now){trafficFrame=0;if(document.hidden||paused||motionQuery.matches)return;if(lastTrafficTime)cityElapsed+=Math.min((now-lastTrafficTime)/1000,.1);lastTrafficTime=now;placeActors();trafficFrame=requestAnimationFrame(animateCity)}
+function startCity(){lastTrafficTime=0;if(!trafficFrame&&!document.hidden&&!paused&&!motionQuery.matches)trafficFrame=requestAnimationFrame(animateCity)}
+document.addEventListener('visibilitychange',startCity);motionQuery.addEventListener('change',startCity);$('motion-toggle').addEventListener('click',()=>{startCity();$('home-motion-toggle').innerHTML=icon(paused?'play':'pause')+(paused?'Retomar movimento':'Pausar movimento');$('home-motion-toggle').setAttribute('aria-pressed',paused)});placeActors();startCity();route(true);
